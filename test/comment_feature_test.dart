@@ -189,7 +189,7 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: <Override>[
+          overrides: [
             dataModeProvider.overrideWith(
               () => DataModeNotifier(initialMode: DataMode.mock),
             ),
@@ -230,7 +230,7 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: <Override>[
+          overrides: [
             dataModeProvider.overrideWith(
               () => DataModeNotifier(initialMode: DataMode.mock),
             ),
