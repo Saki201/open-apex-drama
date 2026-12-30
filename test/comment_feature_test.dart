@@ -203,13 +203,15 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('剧评'));
+      await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('节奏明快不注水'), findsOneWidget);
       expect(find.text('出品方'), findsOneWidget);
-      expect(find.text('10分'), findsOneWidget);
+      expect(find.text('10分'), findsNWidgets(2));
 
       await tester.tap(find.text('展开 2 条回复'));
+      await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('同感，这段情绪递进特别到位'), findsOneWidget);
@@ -217,6 +219,7 @@ void main() {
 
       await tester.ensureVisible(find.text('加载更多剧评'));
       await tester.tap(find.text('加载更多剧评'));
+      await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('熬夜一口气刷完'), findsOneWidget);
@@ -248,11 +251,13 @@ void main() {
           ),
         ),
       );
+      await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('这一集开场高能'), findsOneWidget);
 
       await tester.tap(find.text('整剧剧评'));
+      await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('节奏明快不注水'), findsOneWidget);
