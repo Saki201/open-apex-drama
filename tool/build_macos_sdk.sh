@@ -59,7 +59,7 @@ if [ -z "$OHG_SDK_DIR" ]; then
   echo "==> 克隆 SDK（ref=${OHG_REF}）"
   # 不带 --filter 的浅克隆拿不到指定 commit 的历史，这里用完整 clone 后检出，
   # 仓库不大（不含预编译原生库时约 20MB）。
-  git clone --quiet https://github.com/Sxuan-Coder/openhongguo.git "$OHG_SDK_DIR"
+  git clone --quiet https://github.com/Saki201/openhongguo.git "$OHG_SDK_DIR"
   git -C "$OHG_SDK_DIR" checkout --quiet "$OHG_REF"
 fi
 
